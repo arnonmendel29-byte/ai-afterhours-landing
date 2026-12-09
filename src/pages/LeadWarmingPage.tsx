@@ -2,6 +2,7 @@ import { leadWarmingFlow } from '../content';
 import { FlashTryDialog } from '../FlashTryDialog';
 import { LEAD_FORM_ID, isLeadFormHash, scrollToLeadForm, scrollToLeadFormWhenReady } from '../leadForm';
 import { LeadDemoFormSection } from '../LeadDemoFormSection';
+import { LivePhone } from '../LivePhone';
 import { FLASH_TRY_CTA_LABEL, FlashTryLeadButton, LeadCtaStrip } from '../SiteLeadCtas';
 import { useInViewScrollSync } from '../useInViewScrollSync';
 import { ServicePageLayout } from './ServicePageLayout';
@@ -50,7 +51,6 @@ const flashHeroSteps = [
   { number: '04', title: 'הלקוח מגלה עניין', body: 'הזדמנות עסקית עוברת אליכם' },
 ];
 
-const flashPhoneMessages = ['ליד חדש', 'מתקשר', 'מנהל שיחה', 'מגלה עניין'];
 
 function EssayScrollTimeline({ children }: { children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -99,24 +99,7 @@ function EssayScrollTimeline({ children }: { children: ReactNode }) {
 function FlashHeroVisual() {
   return (
     <div className="flash-hero-visual" aria-label="המחשה של תהליך Kolid Flash">
-      <div className="flash-phone-card" aria-hidden="true">
-        <div className="flash-phone-speaker" />
-        <div className="flash-phone-screen">
-          <span className="flash-phone-brand">Kolid Flash</span>
-          <div className="flash-phone-status">
-            {flashPhoneMessages.map((message) => (
-              <span key={message}>{message}</span>
-            ))}
-          </div>
-          <div className="flash-phone-waves">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      </div>
+      <LivePhone name="Kolid Flash" className="flash-live-phone" />
 
       <ol className="flash-hero-steps">
         {flashHeroSteps.map((step) => (

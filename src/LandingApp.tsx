@@ -16,45 +16,43 @@ import { buildHomeJsonLd, getSeoPage } from './seo/pages';
 import { FlashTryDialog } from './FlashTryDialog';
 import { LeadDemoFormSection } from './LeadDemoFormSection';
 import { isLeadFormHash, scrollToLeadForm, scrollToLeadFormWhenReady } from './leadForm';
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { LivePhone } from './LivePhone';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import './home-premium.css';
 
-const PillarsSection = lazy(() =>
-  import('./PillarsSection').then((module) => ({ default: module.PillarsSection })),
-);
+const PIPELINE = ['שיחה', 'סינון', 'ליד', 'חיבור', 'מכירה'];
 
-function DeferredPillars() {
-  const slotRef = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const slot = slotRef.current;
-    if (!slot) return;
-    if (!('IntersectionObserver' in window)) {
-      setReady(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setReady(true);
-        observer.disconnect();
-      },
-      { rootMargin: '700px 0px', threshold: 0 },
-    );
-    observer.observe(slot);
-    return () => observer.disconnect();
-  }, []);
-
+function LiveCallSection() {
   return (
-    <div ref={slotRef}>
-      {ready ? (
-        <Suspense fallback={<div className="pillars-suspense" aria-hidden="true" />}>
-          <PillarsSection />
-        </Suspense>
-      ) : (
-        <div className="pillars-suspense" aria-hidden="true" />
-      )}
-    </div>
+    <section className="section live-call" id="benefits" aria-labelledby="live-call-title">
+      <div className="container live-call__grid">
+        <Reveal className="section-copy live-call__copy">
+          <p className="eyebrow">יתרונות</p>
+          <h2 id="live-call-title">
+            מה בוט השיחות עושה בשביל <span className="text-highlight">צוות המכירות</span>
+          </h2>
+          <p>חמישה עמודי תווך של קוליד — משיחה ראשונה ועד ליד מוכן למכירה.</p>
+          <div className="lc-pipeline">
+            <span className="lc-track" aria-hidden="true">
+              <span className="lc-runner" />
+            </span>
+            <ol className="lc-list">
+              {PIPELINE.map((word, index) => (
+                <li key={word} style={{ '--n': index } as CSSProperties}>
+                  <span className="lc-node" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="lc-word">{word}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
+        <Reveal className="live-call__visual" delay>
+          <LivePhone />
+        </Reveal>
+      </div>
+    </section>
   );
 }
 
@@ -107,12 +105,12 @@ export default function LandingApp() {
           <Hero />
         </div>
       </div>
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" className="home-main" tabIndex={-1}>
         <div className="grid-band">
           <Problem />
           <ProductDemo />
         </div>
-        <DeferredPillars />
+        <LiveCallSection />
         <Integrations />
         <HomeProductsSection />
         <PricingPreview />
@@ -183,12 +181,20 @@ function Problem() {
             <span className="text-highlight">לידים קרים</span>.
           </h2>
         </Reveal>
-        <Reveal className="problem-flow" delay aria-label="איך זמן מכירה מתבזבז">
-          <span>ליד נכנס בלי סינון</span>
-          <i aria-hidden="true" />
-          <span>שיחה עם מי שלא בשל</span>
-          <i aria-hidden="true" />
-          <span>הזמן של הצוות מתבזבז</span>
+        <Reveal className="problem-console" delay>
+          <ol className="pc-steps" aria-label="איך זמן מכירה מתבזבז">
+            {['ליד נכנס בלי סינון', 'שיחה עם מי שלא בשל', 'הזמן של הצוות מתבזבז'].map(
+              (label, index) => (
+                <li className={`pc-step pc-step--${index + 1}`} key={label}>
+                  <span className="pc-idx" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="pc-text">{label}</span>
+                  <span className="pc-signal" aria-hidden="true" />
+                </li>
+              ),
+            )}
+          </ol>
         </Reveal>
       </div>
     </section>
@@ -335,6 +341,12 @@ function ProductDemo() {
   );
 }
 
+/** גבהי עמודות לגל הקול הדקורטיבי (קבוע, כדי שה-prerender וה-client יהיו זהים) */
+const WAVE_BARS = [
+  28, 46, 64, 40, 82, 58, 96, 70, 44, 88, 62, 100, 74, 50, 92, 66, 38, 80, 56, 94, 68, 42, 76, 54,
+  34, 60, 30, 22,
+];
+
 function Integrations() {
   return (
     <section className="section integrations" id="integrations" aria-labelledby="integrations-title">
@@ -349,10 +361,22 @@ function Integrations() {
             הזדמנויות עסקיות וסינון לידים איכותיים.
           </p>
         </Reveal>
-        <Reveal className="integration-cloud" delay aria-label="מערכות נתמכות">
-          {integrations.map((name) => (
-            <span key={name}>{name}</span>
-          ))}
+        <Reveal className="tech-panel" delay>
+          <div className="tech-wave" aria-hidden="true">
+            {WAVE_BARS.map((height, index) => (
+              <i key={index} style={{ '--i': index, '--h': `${height}%` } as CSSProperties} />
+            ))}
+          </div>
+          <ul className="tech-grid" aria-label="מערכות נתמכות">
+            {integrations.map((name, index) => (
+              <li key={name}>
+                <span className="tech-idx" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>
@@ -396,9 +420,15 @@ function FaqSection() {
           <h2 id="faq-title">{faqSection.title}</h2>
         </Reveal>
         <div className="faq-list faq-list-standalone">
-          {faqs.map((item) => (
+          {faqs.map((item, index) => (
             <Reveal as="details" className="faq-item" key={item.question}>
-              <summary>{item.question}</summary>
+              <summary>
+                <span className="faq-idx" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="faq-q">{item.question}</span>
+                <span className="faq-icon" aria-hidden="true" />
+              </summary>
               <p>{item.answer}</p>
             </Reveal>
           ))}
@@ -420,10 +450,15 @@ function FinalCta() {
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer home-footer">
       <Reveal className="container footer-inner" variant="fade">
-        <BrandLogo href="#top" compact />
-        <div className="footer-links">
+        <div className="footer-brand">
+          <BrandLogo href="#top" compact />
+          <p className="footer-tagline">
+            בוט שיחות AI שמנהל את השיחה הראשונה עם הלידים ומעביר לצוות המכירות רק את מי שרלוונטי.
+          </p>
+        </div>
+        <nav className="footer-links" aria-label="קישורים בתחתית העמוד">
           <a href="#solutions">הפתרונות</a>
           <a href="/lead-warming/">תגובה מיידית — Kolid Flash</a>
           <a href="/outbound-call-bot/">שיחות יזומות — Kolid Spark</a>
@@ -434,8 +469,8 @@ function Footer() {
           <a href="/privacy-policy/">מדיניות פרטיות</a>
           <a href="/accessibility/">הצהרת נגישות</a>
           <a href="/cookie-policy/">מידע על עוגיות</a>
-        </div>
-        <p>
+        </nav>
+        <p className="footer-legal">
           © {new Date().getFullYear()} {siteConfig.brandName}. כל הזכויות שמורות.{' '}
           <a href={`tel:${siteConfig.contact.phoneE164}`}>{siteConfig.contact.phoneDisplay}</a>.
         </p>

@@ -1148,6 +1148,10 @@
   filter: blur(8px);
 }
 
+.essay.essay--flash .flash-live-phone {
+  --lp-w: 260px;
+}
+
 .essay.essay--flash .flash-phone-card {
   position: relative;
   width: min(100%, 214px);
