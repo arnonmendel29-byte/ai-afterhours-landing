@@ -1,8 +1,14 @@
 import {
+  botVsHuman,
   faqSection,
   faqs,
+  homeIntro,
+  howToStart,
   integrations,
+  problemDetails,
   productFlow,
+  techDetails,
+  whoFits,
 } from './content';
 import { SiteHeader } from './SiteHeader';
 import { HomeProductsSection } from './HomeProductsSection';
@@ -106,13 +112,17 @@ export default function LandingApp() {
         </div>
       </div>
       <main id="main-content" className="home-main" tabIndex={-1}>
+        <HomeIntro />
         <div className="grid-band">
           <Problem />
           <ProductDemo />
         </div>
         <LiveCallSection />
-        <Integrations />
+        <WhoFitsSection />
         <HomeProductsSection />
+        <BotVsHumanSection />
+        <Integrations />
+        <HowToStartSection />
         <PricingPreview />
         <FaqSection />
         <FinalCta />
@@ -180,6 +190,9 @@ function Problem() {
             צוות המכירות מבזבז זמן על{' '}
             <span className="text-highlight">לידים קרים</span>.
           </h2>
+          {problemDetails.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </Reveal>
         <Reveal className="problem-console" delay>
           <ol className="pc-steps" aria-label="איך זמן מכירה מתבזבז">
@@ -360,6 +373,9 @@ function Integrations() {
             פלטפורמת קוליד משתמשת בטכנולוגיית AI מתקדמת לניהול שיחות טבעיות, זיהוי
             הזדמנויות עסקיות וסינון לידים איכותיים.
           </p>
+          {techDetails.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </Reveal>
         <Reveal className="tech-panel" delay>
           <div className="tech-wave" aria-hidden="true">
@@ -377,6 +393,103 @@ function Integrations() {
               </li>
             ))}
           </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function HomeIntro() {
+  return (
+    <section className="section compact home-intro" id="about-kolid" aria-labelledby="intro-title">
+      <Reveal className="container section-heading">
+        <h2 id="intro-title">{homeIntro.title}</h2>
+        {homeIntro.paragraphs.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
+      </Reveal>
+    </section>
+  );
+}
+
+function WhoFitsSection() {
+  return (
+    <section className="section" id="who-fits" aria-labelledby="who-fits-title">
+      <div className="container">
+        <Reveal className="hp-head">
+          <p className="eyebrow">{whoFits.eyebrow}</p>
+          <h2 id="who-fits-title">{whoFits.title}</h2>
+          <p>{whoFits.subtitle}</p>
+        </Reveal>
+        <div className="hp-grid">
+          <Reveal as="article" className="hp-card">
+            <h3>{whoFits.fitTitle}</h3>
+            <ul className="hp-points">
+              {whoFits.fitPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal as="article" className="hp-card" delay>
+            <h3>{whoFits.notYetTitle}</h3>
+            {whoFits.notYetParagraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BotVsHumanSection() {
+  return (
+    <section className="section" id="bot-vs-human" aria-labelledby="bot-vs-human-title">
+      <div className="container">
+        <Reveal className="hp-head">
+          <p className="eyebrow">{botVsHuman.eyebrow}</p>
+          <h2 id="bot-vs-human-title">{botVsHuman.title}</h2>
+          <p>{botVsHuman.subtitle}</p>
+        </Reveal>
+        <div className="hp-grid">
+          {[botVsHuman.bot, botVsHuman.human].map((column, index) => (
+            <Reveal as="article" className="hp-card" key={column.title} delay={index > 0}>
+              <h3>{column.title}</h3>
+              <ul className="hp-points">
+                {column.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowToStartSection() {
+  return (
+    <section className="section how-to-start" id="how-to-start" aria-labelledby="how-to-start-title">
+      <div className="container split-grid">
+        <Reveal className="section-copy">
+          <p className="eyebrow">{howToStart.eyebrow}</p>
+          <h2 id="how-to-start-title">{howToStart.title}</h2>
+          {howToStart.paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </Reveal>
+        <Reveal className="tech-panel" delay>
+          <ol className="tech-grid" aria-label="שלבי ההתחלה">
+            {howToStart.steps.map((step, index) => (
+              <li key={step}>
+                <span className="tech-idx" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
         </Reveal>
       </div>
     </section>
@@ -463,6 +576,7 @@ function Footer() {
           <a href="/lead-warming/">תגובה מיידית — Kolid Flash</a>
           <a href="/outbound-call-bot/">שיחות יזומות — Kolid Spark</a>
           <a href="/ai-call-bots/">מדריך בוטי שיחות AI</a>
+          <a href="/blog/">בלוג</a>
           <a href="/about/">אודות</a>
           <a href="#faq">שאלות</a>
           <a href="#demo-form">יצירת קשר</a>

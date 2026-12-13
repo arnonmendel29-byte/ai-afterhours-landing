@@ -1,5 +1,5 @@
 import { siteConfig } from '../siteConfig';
-import { about, faqs } from '../content';
+import { about, faqs, hasContentPlaceholder } from '../content';
 import pagesMeta from './pages.meta.json';
 
 export type SeoPage = {
@@ -60,6 +60,14 @@ export function buildOrganizationGraph() {
     logo: absoluteUrl(siteConfig.logoSrc),
     description:
       'בוט שיחות AI לעסקים: בוט קולי לסינון לידים ולאוטומציה של השיחה הראשונה מול צוות המכירות.',
+    areaServed: 'IL',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: siteConfig.contact.phoneE164,
+      contactType: 'sales',
+      areaServed: 'IL',
+      availableLanguage: ['he'],
+    },
     founder: { '@type': 'Person', '@id': founderId, name: about.name },
   };
 }
@@ -91,7 +99,10 @@ export function buildFaqPageGraph() {
   return {
     '@type': 'FAQPage',
     '@id': `${siteConfig.siteUrl}/#faq`,
-    mainEntity: faqs.map((item) => ({
+    // שאלה שהתשובה שלה עדיין placeholder לא נכנסת לסכמה עד שישלימו נתון אמיתי
+    mainEntity: faqs
+      .filter((item) => !hasContentPlaceholder(item.answer))
+      .map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -111,6 +122,7 @@ export function buildServiceGraph(input: {
     '@type': 'Service',
     '@id': `${absoluteUrl(input.path)}#service`,
     name: input.name,
+    serviceType: 'בוט שיחות AI',
     description: input.description,
     url: absoluteUrl(input.path),
     provider: { '@id': organizationId },

@@ -123,7 +123,7 @@ export function SeoArticlePage({ article }: { article: SeoArticle }) {
         <div className="container footer-inner">
           <BrandLogo href="/" compact />
           <p>
-            © {new Date().getFullYear()} {siteConfig.brandName}. <a href="/">חזרה לעמוד הבית</a>
+            © {new Date().getFullYear()} {siteConfig.brandName}. <a href="/">חזרה לעמוד הבית</a> · <a href="/blog/">בלוג</a>
           </p>
         </div>
       </footer>

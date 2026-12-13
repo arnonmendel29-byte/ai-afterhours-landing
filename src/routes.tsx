@@ -53,6 +53,16 @@ const OutboundCallBotPage = lazy(() =>
     default: module.OutboundCallBotPage,
   })),
 );
+const BlogIndexPage = lazy(() =>
+  import('./pages/BlogIndexPage').then((module) => ({
+    default: module.BlogIndexPage,
+  })),
+);
+const BlogPostRoute = lazy(() =>
+  import('./pages/BlogPostRoute').then((module) => ({
+    default: module.BlogPostRoute,
+  })),
+);
 const PrivacyPolicyPage = lazy(() =>
   import('./pages/PrivacyPolicyPage').then((module) => ({
     default: module.PrivacyPolicyPage,
@@ -135,6 +145,20 @@ function RouteBody() {
     return (
       <Suspense fallback={<RouteFallback />}>
         <HowToGetMoreLeadsPage />
+      </Suspense>
+    );
+  }
+  if (path === '/blog') {
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <BlogIndexPage />
+      </Suspense>
+    );
+  }
+  if (path.startsWith('/blog/')) {
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <BlogPostRoute path={path} />
       </Suspense>
     );
   }

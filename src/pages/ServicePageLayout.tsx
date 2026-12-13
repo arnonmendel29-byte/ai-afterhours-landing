@@ -54,6 +54,7 @@ export function ServicePageLayout({
             <a href="/lead-warming/">תגובה מיידית — Kolid Flash</a>
             <a href="/outbound-call-bot/">שיחות יזומות — Kolid Spark</a>
             <a href="/ai-call-bots/">מדריך בוטי שיחות AI</a>
+            <a href="/blog/">בלוג</a>
             <a href="/about/">אודות</a>
             <a href={`tel:${siteConfig.contact.phoneE164}`}>{siteConfig.contact.phoneDisplay}</a>
             <a href="/privacy-policy/">מדיניות פרטיות</a>

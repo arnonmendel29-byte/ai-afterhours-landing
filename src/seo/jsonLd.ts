@@ -1,4 +1,5 @@
 import { buildArticleJsonLd, seoArticles } from '../articles/seoArticles';
+import { BLOG_PATH, buildBlogIndexJsonLd, buildBlogPostJsonLd, findBlogPostByPath } from '../blog';
 import {
   buildAboutPageJsonLd,
   buildBaseJsonLd,
@@ -13,6 +14,10 @@ export function buildJsonLdForPath(path: string): object {
 
   if (normalized === '/') return buildHomeJsonLd();
   if (normalized === '/about') return buildAboutPageJsonLd();
+
+  if (normalized === BLOG_PATH) return buildBlogIndexJsonLd();
+  const post = findBlogPostByPath(normalized);
+  if (post) return buildBlogPostJsonLd(post);
 
   const article = seoArticles.find((item) => item.path === normalized);
   if (article) return buildArticleJsonLd(article);

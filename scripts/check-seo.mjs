@@ -2,7 +2,7 @@
  * בדיקת SEO על תוצרי ה-build (dist): מטא-דאטה, H1, canonical, JSON-LD,
  * sitemap, robots, קישורים פנימיים ו-alt לתמונות. הרצה: node scripts/check-seo.mjs
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,6 +10,28 @@ const root = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const distDir = join(root, 'dist');
 const siteUrl = 'https://kolid.co.il';
 const pages = JSON.parse(readFileSync(join(root, 'src/seo/pages.meta.json'), 'utf8'));
+
+// עמודי הבלוג נוצרים מ-src/blog, לא מ-pages.meta.json: מוסיפים אותם לפי מה שנבנה ב-dist/blog
+const blogDir = join(distDir, 'blog');
+if (existsSync(blogDir)) {
+  const readMeta = (file) => {
+    const html = readFileSync(file, 'utf8');
+    const pick = (re) => (html.match(re)?.[1] ?? '')
+      .replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+    return {
+      title: pick(/<title>([^<]*)<\/title>/),
+      description: pick(/<meta name="description" content="([^"]*)"/),
+    };
+  };
+  if (existsSync(join(blogDir, 'index.html'))) pages['/blog'] = readMeta(join(blogDir, 'index.html'));
+  for (const entry of readdirSync(blogDir, { withFileTypes: true })) {
+    const file = join(blogDir, entry.name, 'index.html');
+    if (entry.isDirectory() && existsSync(file)) pages[`/blog/${entry.name}`] = readMeta(file);
+  }
+} else {
+  console.error('dist/blog missing: run npm run build first');
+  process.exit(1);
+}
 
 const errors = [];
 const fail = (path, message) => errors.push(`${path}: ${message}`);

@@ -12,6 +12,12 @@
 - [מה זה בוט שיחות AI](https://kolid.co.il/ai-call-bots/): מדריך: במה בוט קולי שונה מצ׳אטבוט, ואיך נראית שיחה עם ליד
 - [איך להשיג עוד לידים](https://kolid.co.il/how-to-get-more-leads/): עבודה עם מאגר לידים קיים
 - [איך לשפר את תהליך המכירה](https://kolid.co.il/improve-sales-process/): החלק שבין השיווק למכירות
+- [הבלוג של קוליד](https://kolid.co.il/blog/): מדריכים על בוטים קוליים, AI ומכירות
+- [מה זה בוט קולי](https://kolid.co.il/blog/what-is-voice-bot/): ממה בוט קולי בנוי ומתי הוא מתאים לעסק
+- [זמן תגובה לליד](https://kolid.co.il/blog/speed-to-lead/): למה ליד מתקרר ואיך מקצרים את זמן התגובה
+- [בוט קולי מול נציג אנושי](https://kolid.co.il/blog/voice-bot-vs-human-agent/): השוואה וחלוקת עבודה
+- [חימום לידים קרים](https://kolid.co.il/blog/warm-up-cold-leads/): עבודה עם רשימות ישנות, כולל הערה על החוק
+- [צ׳אטבוט או בוט קולי](https://kolid.co.il/blog/chatbot-vs-voicebot/): מה מתאים לעסק שלכם
 - [אודות](https://kolid.co.il/about/): קוליד וניב אשור
 - [מדיניות פרטיות](https://kolid.co.il/privacy-policy/)
 - [הצהרת נגישות](https://kolid.co.il/accessibility/)

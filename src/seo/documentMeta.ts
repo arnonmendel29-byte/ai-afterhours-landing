@@ -73,11 +73,13 @@ export function applyDocumentMeta(options: ApplyDocumentMetaOptions = {}) {
   upsertMeta('property', 'og:description', page.description);
   upsertMeta('property', 'og:url', canonical);
   upsertMeta('property', 'og:image', ogImage);
+  upsertMeta('property', 'og:image:alt', page.title);
 
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', page.title);
   upsertMeta('name', 'twitter:description', page.description);
   upsertMeta('name', 'twitter:image', ogImage);
+  upsertMeta('name', 'twitter:image:alt', page.title);
 
   upsertCanonical(robots.includes('noindex') ? null : canonical);
 

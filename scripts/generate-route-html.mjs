@@ -12,7 +12,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 const distDir = join(root, 'dist');
 
-const pages = JSON.parse(
+const staticPages = JSON.parse(
   readFileSync(join(root, 'src/seo/pages.meta.json'), 'utf8'),
 );
 
@@ -27,6 +27,7 @@ const routeModules = {
   '/privacy-policy': 'src/pages/PrivacyPolicyPage.tsx',
   '/accessibility': 'src/pages/AccessibilityPage.tsx',
   '/cookie-policy': 'src/pages/CookiePolicyPage.tsx',
+  '/blog': 'src/pages/BlogIndexPage.tsx',
 };
 
 const manifestPath = join(distDir, '.vite/manifest.json');
@@ -102,8 +103,21 @@ await build({
   },
 });
 
-const { renderPage, buildJsonLdForPath, seoArticles, absoluteUrl, defaultOgImagePath } =
-  await import(pathToFileURL(prerenderBundle).href);
+const {
+  renderPage,
+  buildJsonLdForPath,
+  seoArticles,
+  blogSeoPages,
+  blogPosts,
+  blogPostPath,
+  absoluteUrl,
+  defaultOgImagePath,
+} = await import(pathToFileURL(prerenderBundle).href);
+
+/** עמודים קבועים מ-pages.meta.json + עמודי הבלוג מ-src/blog */
+const pages = { ...staticPages, ...blogSeoPages() };
+const blogPostPaths = new Set(blogPosts.map((post) => blogPostPath(post)));
+for (const path of blogPostPaths) routeModules[path] = 'src/pages/BlogPostRoute.tsx';
 const articlesByPath = new Map(seoArticles.map((article) => [article.path, article]));
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf8');
@@ -113,7 +127,7 @@ function renderRouteHtml(path, meta) {
   const canonical = absoluteUrl(path);
   // תמונות המאמרים הן SVG, שרשתות חברתיות לא מציגות בכרטיס שיתוף
   const image = absoluteUrl(meta.image ?? defaultOgImagePath);
-  const ogType = article ? 'article' : 'website';
+  const ogType = article || blogPostPaths.has(path) ? 'article' : 'website';
   const title = escapeHtml(meta.title);
   const titleAttr = escapeAttr(meta.title);
   const description = escapeAttr(meta.description);
@@ -130,6 +144,8 @@ function renderRouteHtml(path, meta) {
     [/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${titleAttr}" />`, 'twitter:title'],
     [/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`, 'twitter:description'],
     [/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${image}" />`, 'twitter:image'],
+    [/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${titleAttr}" />`, 'og:image:alt'],
+    [/<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image:alt" content="${titleAttr}" />`, 'twitter:image:alt'],
     [
       /<script type="application\/ld\+json" id="kolid-jsonld">[\s\S]*?<\/script>/,
       `<script type="application/ld+json" id="kolid-jsonld">${serializeJsonLd(buildJsonLdForPath(path))}</script>`,

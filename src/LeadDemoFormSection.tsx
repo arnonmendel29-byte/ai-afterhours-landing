@@ -67,6 +67,10 @@ export function LeadDemoFormSection({
           מוכנים להפוך לידים קרים <span className="text-highlight">ללקוחות</span>?
         </h2>
         <p>מלאו את הפרטים ונציג שלנו יחזור אליכם לתיאום הדגמה אישית של הבוט.</p>
+        <p>
+          בהדגמה נסתכל על מקורות הלידים ועל תהליך המכירה שלכם, ונבדוק יחד אם Kolid Flash, Kolid
+          Spark, או אף אחד מהם, מתאים לעסק.
+        </p>
       </Reveal>
       <Reveal
         as="form"

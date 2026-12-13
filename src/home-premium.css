@@ -204,6 +204,14 @@
   margin-bottom: 0;
 }
 
+.home-main .problem h2 + p {
+  margin-top: 20px;
+}
+
+.home-main .home-intro .section-heading p + p {
+  margin-top: 14px;
+}
+
 /* problem: three steps of a broken flow, light cards on a soft glass panel */
 .problem-console {
   position: relative;
