@@ -16,8 +16,13 @@
 - [מה זה בוט קולי](https://kolid.co.il/blog/what-is-voice-bot/): ממה בוט קולי בנוי ומתי הוא מתאים לעסק
 - [זמן תגובה לליד](https://kolid.co.il/blog/speed-to-lead/): למה ליד מתקרר ואיך מקצרים את זמן התגובה
 - [בוט קולי מול נציג אנושי](https://kolid.co.il/blog/voice-bot-vs-human-agent/): השוואה וחלוקת עבודה
-- [חימום לידים קרים](https://kolid.co.il/blog/warm-up-cold-leads/): עבודה עם רשימות ישנות, כולל הערה על החוק
+- [חימום לידים](https://kolid.co.il/blog/warm-up-cold-leads/): מה זה חימום לידים ואיך עובדים עם רשימות ישנות, כולל הערה על החוק
 - [צ׳אטבוט או בוט קולי](https://kolid.co.il/blog/chatbot-vs-voicebot/): מה מתאים לעסק שלכם
+- [נציג מכירות AI טלפוני](https://kolid.co.il/blog/ai-phone-sales-agent/): מה נציג AI עושה בשיחת מכירה ואיפה הוא מעביר לאדם
+- [כמה עולה בוט קולי](https://kolid.co.il/blog/voice-bot-cost/): ממה מורכב המחיר ואיך משווים הצעות
+- [בוט קולי בעברית](https://kolid.co.il/blog/hebrew-voice-bot/): מה קשה בעברית ואיך בודקים בוט בהדגמה
+- [איך בוחרים ספק בוט קולי](https://kolid.co.il/blog/choose-voice-bot-vendor/): 10 שאלות לפני שחותמים
+- [מענה טלפוני אוטומטי או בוט יוצא](https://kolid.co.il/blog/automatic-phone-answering/): ההבדל בין מענה לשיחות נכנסות לבוט שמתקשר ללידים
 - [אודות](https://kolid.co.il/about/): קוליד וניב אשור
 - [מדיניות פרטיות](https://kolid.co.il/privacy-policy/)
 - [הצהרת נגישות](https://kolid.co.il/accessibility/)

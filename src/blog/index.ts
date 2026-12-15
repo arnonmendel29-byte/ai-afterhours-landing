@@ -7,11 +7,21 @@ import { speedToLead } from './posts/speed-to-lead';
 import { voiceBotVsHumanAgent } from './posts/voice-bot-vs-human-agent';
 import { warmUpColdLeads } from './posts/warm-up-cold-leads';
 import { chatbotVsVoicebot } from './posts/chatbot-vs-voicebot';
+import { aiPhoneSalesAgent } from './posts/ai-phone-sales-agent';
+import { hebrewVoiceBot } from './posts/hebrew-voice-bot';
+import { voiceBotCost } from './posts/voice-bot-cost';
+import { automaticPhoneAnswering } from './posts/automatic-phone-answering';
+import { chooseVoiceBotVendor } from './posts/choose-voice-bot-vendor';
 
 export type { BlogPost } from './types';
 
 /** כל המאמרים, החדש ראשון. מאמר חדש = קובץ ב-posts ושורה כאן. */
 export const blogPosts: BlogPost[] = [
+  aiPhoneSalesAgent,
+  voiceBotCost,
+  hebrewVoiceBot,
+  chooseVoiceBotVendor,
+  automaticPhoneAnswering,
   whatIsVoiceBot,
   speedToLead,
   voiceBotVsHumanAgent,

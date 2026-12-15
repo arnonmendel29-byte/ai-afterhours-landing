@@ -149,5 +149,5 @@ export const voiceBotVsHumanAgent: BlogPost = {
     },
   ],
   sources: [],
-  related: ['what-is-voice-bot', 'speed-to-lead', 'chatbot-vs-voicebot'],
+  related: ['ai-phone-sales-agent', 'what-is-voice-bot', 'voice-bot-cost'],
 };

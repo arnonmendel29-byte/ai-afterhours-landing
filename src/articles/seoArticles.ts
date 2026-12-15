@@ -381,7 +381,7 @@ const aiCallBotsFaqs: ArticleFaq[] = [
 
 export const aiCallBotsArticle: SeoArticle = {
   path: '/ai-call-bots',
-  title: "מה זה בוט שיחות AI? תחשבו טלפון, לא חלון צ'אט | קוליד",
+  title: 'בוט שיחות AI: איך זה עובד ומתי זה מתאים לעסק | קוליד',
   description:
     'מה זה בוט שיחות AI, במה הוא שונה מצ׳אטבוט, ואיך נראית שיחה קולית עם ליד בפועל. מתי זה עוזר לעסק, ומתי עדיף נציג.',
   h1: 'מה זה בוט שיחות AI? תחשבו טלפון, לא חלון צ׳אט',
@@ -502,6 +502,8 @@ export const aiCallBotsArticle: SeoArticle = {
   related: [
     { label: 'איך להשיג עוד לידים', href: '/how-to-get-more-leads/' },
     { label: 'איך לשפר את תהליך המכירה בעסק', href: '/improve-sales-process/' },
+    { label: 'נציג מכירות AI טלפוני: מה הוא עושה ומה לא', href: '/blog/ai-phone-sales-agent/' },
+    { label: 'כמה עולה בוט קולי לעסק', href: '/blog/voice-bot-cost/' },
   ],
 };
 

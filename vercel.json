@@ -5,6 +5,17 @@
   "installCommand": "npm ci",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.kolid.co.il"
+        }
+      ],
+      "destination": "https://kolid.co.il/:path*",
+      "permanent": true
+    },
+    {
       "source": "/instant-lead-response",
       "destination": "/lead-warming/",
       "permanent": true

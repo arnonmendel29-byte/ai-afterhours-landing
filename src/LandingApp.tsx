@@ -157,7 +157,7 @@ function Hero() {
         </div>
         <div className="hero-copy">
           <h1 id="hero-title">
-            הבוט הקולי שהופך
+            הבוט הקולי שהופך{' '}
             <br />
             <GradientText
               className="hero-accent"
@@ -577,6 +577,8 @@ function Footer() {
           <a href="/outbound-call-bot/">שיחות יזומות — Kolid Spark</a>
           <a href="/ai-call-bots/">מדריך בוטי שיחות AI</a>
           <a href="/blog/">בלוג</a>
+          <a href="/blog/ai-phone-sales-agent/">נציג מכירות AI</a>
+          <a href="/blog/voice-bot-cost/">כמה עולה בוט קולי</a>
           <a href="/about/">אודות</a>
           <a href="#faq">שאלות</a>
           <a href="#demo-form">יצירת קשר</a>
