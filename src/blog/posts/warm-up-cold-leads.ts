@@ -167,5 +167,5 @@ export const warmUpColdLeads: BlogPost = {
       href: LAW_URL,
     },
   ],
-  related: ['speed-to-lead', 'ai-phone-sales-agent', 'choose-voice-bot-vendor'],
+  related: ['speed-to-lead', 'ai-phone-sales-agent', 'telemarketing'],
 };

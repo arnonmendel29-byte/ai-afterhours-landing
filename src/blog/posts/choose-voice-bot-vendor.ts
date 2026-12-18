@@ -119,5 +119,5 @@ export const chooseVoiceBotVendor: BlogPost = {
       href: LAW_URL,
     },
   ],
-  related: ['voice-bot-cost', 'hebrew-voice-bot', 'voice-bot-vs-human-agent'],
+  related: ['voice-bot-cost', 'hebrew-voice-bot', 'call-recording-law'],
 };

@@ -171,5 +171,5 @@ export const speedToLead: BlogPost = {
       href: HBR_URL,
     },
   ],
-  related: ['automatic-phone-answering', 'warm-up-cold-leads', 'ai-phone-sales-agent'],
+  related: ['what-is-a-lead', 'warm-up-cold-leads', 'ai-phone-sales-agent'],
 };

@@ -23,6 +23,12 @@
 - [בוט קולי בעברית](https://kolid.co.il/blog/hebrew-voice-bot/): מה קשה בעברית ואיך בודקים בוט בהדגמה
 - [איך בוחרים ספק בוט קולי](https://kolid.co.il/blog/choose-voice-bot-vendor/): 10 שאלות לפני שחותמים
 - [מענה טלפוני אוטומטי או בוט יוצא](https://kolid.co.il/blog/automatic-phone-answering/): ההבדל בין מענה לשיחות נכנסות לבוט שמתקשר ללידים
+- [AI בשיחות מכירה](https://kolid.co.il/blog/ai-sales-calls/): בוט לשיחה הראשונה, תמלול, ניתוח שיחות ומעקב
+- [בינה מלאכותית ואוטומציה לעסקים קטנים](https://kolid.co.il/blog/ai-for-small-business/): איך בוחרים מה לעשות קודם
+- [תסריט שיחת מכירה](https://kolid.co.il/blog/sales-call-script/): מבנה ודוגמה לשיחה הראשונה עם ליד
+- [מה זה לידים בשיווק](https://kolid.co.il/blog/what-is-a-lead/): ליד חם, קר ומה קורה אחרי שהוא נכנס
+- [טלמרקטינג](https://kolid.co.il/blog/telemarketing/): שיחה קרה מול שיחה לליד שפנה, ומה החוק אומר
+- [הקלטת שיחות מכירה](https://kolid.co.il/blog/call-recording-law/): מה חוק האזנת סתר אומר ומה עושים עם ההקלטות
 - [אודות](https://kolid.co.il/about/): קוליד וניב אשור
 - [מדיניות פרטיות](https://kolid.co.il/privacy-policy/)
 - [הצהרת נגישות](https://kolid.co.il/accessibility/)

@@ -139,5 +139,5 @@ export const aiPhoneSalesAgent: BlogPost = {
     },
   ],
   sources: [],
-  related: ['voice-bot-vs-human-agent', 'what-is-voice-bot', 'speed-to-lead'],
+  related: ['voice-bot-vs-human-agent', 'what-is-voice-bot', 'sales-call-script'],
 };

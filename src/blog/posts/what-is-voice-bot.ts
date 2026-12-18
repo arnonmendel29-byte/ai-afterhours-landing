@@ -157,5 +157,5 @@ export const whatIsVoiceBot: BlogPost = {
     },
   ],
   sources: [],
-  related: ['hebrew-voice-bot', 'ai-phone-sales-agent', 'voice-bot-cost'],
+  related: ['hebrew-voice-bot', 'ai-phone-sales-agent', 'ai-sales-calls'],
 };

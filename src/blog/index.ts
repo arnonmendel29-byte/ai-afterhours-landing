@@ -12,11 +12,23 @@ import { hebrewVoiceBot } from './posts/hebrew-voice-bot';
 import { voiceBotCost } from './posts/voice-bot-cost';
 import { automaticPhoneAnswering } from './posts/automatic-phone-answering';
 import { chooseVoiceBotVendor } from './posts/choose-voice-bot-vendor';
+import { whatIsALead } from './posts/what-is-a-lead';
+import { salesCallScript } from './posts/sales-call-script';
+import { telemarketing } from './posts/telemarketing';
+import { callRecordingLaw } from './posts/call-recording-law';
+import { aiSalesCalls } from './posts/ai-sales-calls';
+import { aiForSmallBusiness } from './posts/ai-for-small-business';
 
 export type { BlogPost } from './types';
 
 /** כל המאמרים, החדש ראשון. מאמר חדש = קובץ ב-posts ושורה כאן. */
 export const blogPosts: BlogPost[] = [
+  aiSalesCalls,
+  aiForSmallBusiness,
+  salesCallScript,
+  whatIsALead,
+  telemarketing,
+  callRecordingLaw,
   aiPhoneSalesAgent,
   voiceBotCost,
   hebrewVoiceBot,
